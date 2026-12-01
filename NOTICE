@@ -1,0 +1,22 @@
+TenZai SharpShooting is an independent, team-made shooter lab by TenZai, FIRST Tech Challenge
+team #38166. It is licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
+It is not affiliated with or endorsed by FIRST. FIRST, FIRST Tech Challenge and BIOBUZZ are
+trademarks of their respective owners.
+
+lab3d/sharpshooting-3d.js and the chunks next to it are built from TenZai FTC Match Sim
+(https://github.com/kurmankul-n/tenzai-ftc-match-sim), PolyForm Noncommercial License 1.0.0.
+Required Notice: Copyright (c) 2026 TenZai, FIRST Tech Challenge team #38166 (https://github.com/kurmankul-n/tenzai-ftc-match-sim)
+
+That build includes BIOBUZZ match rules adapted from DSIM (https://github.com/genius0412/dsim,
+commit b829aa5), PolyForm Noncommercial License 1.0.0.
+Required Notice: Copyright 2026 Dohun Kim (https://github.com/genius0412)
+
+lab3d/field/* is derived from the official FIRST field CAD, whose website terms allow personal,
+non-commercial use. It is shipped for that use only.
+
+Documentation chapters 04-09, 11 and 14 are adapted from "Motor Control in FTC: PID, Feedforward
+& the PSV Controller" by @Beka (TenZai), 2026.
+
+Third-party software in lab3d/: three.js (MIT), Rapier (Apache-2.0), occt-import-js / Open CASCADE
+(LGPL-2.1, in lab3d/assets/occt.worker-*.js), meshoptimizer (MIT). The page loads Tailwind CSS,
+Font Awesome and Google Fonts from their CDNs.
