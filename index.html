@@ -197,6 +197,12 @@
         .l3-fs-only { display: none; }
         #lab3dShell:fullscreen { border-radius: 0; border: 0; height: 100vh; width: 100vw; }
         #lab3dShell:fullscreen .l3-fs-only { display: block; }
+        .lang-btn { padding: 4px 8px; border-radius: 999px; color: #4E5F6E; transition: background-color .15s, color .15s; }
+        html.dark .lang-btn { color: #94a3b8; }
+        .lang-btn:hover { color: #05080C; }
+        html.dark .lang-btn:hover { color: #fff; }
+        .lang-btn.is-on { background: #05080C; color: #fff; }
+        html.dark .lang-btn.is-on { background: #4CC6F7; color: #031B2B; }
         .l3-pill { padding: 3px 8px; border-radius: 6px; color: #cbd5e1; transition: background-color .15s, color .15s; }
         .l3-pill:hover { color: #fff; }
         .l3-pill.is-on { background: #4CC6F7; color: #031B2B; font-weight: 700; }
@@ -246,6 +252,12 @@
                     </button>
                 </nav>
 
+                <div id="langSwitch" title="Язык" class="flex items-center bg-white dark:bg-charcoalCard border border-stoneBorder dark:border-charcoalBorder rounded-full p-0.5 shrink-0 text-[11px] font-mono font-semibold">
+                    <button data-lang="ru" onclick="setLang('ru')" class="lang-btn">RU</button>
+                    <button data-lang="en" onclick="setLang('en')" class="lang-btn">EN</button>
+                    <button data-lang="kk" onclick="setLang('kk')" class="lang-btn">KZ</button>
+                </div>
+
                 <button onclick="toggleTheme()" class="w-9 h-9 shrink-0 aspect-square rounded-full bg-white dark:bg-charcoalCard border border-stoneBorder dark:border-charcoalBorder flex items-center justify-center text-slateMuted dark:text-slate-300 hover:text-graphite dark:hover:text-white transition" title="Сменить тему">
                     <i id="themeIcon" class="fa-solid fa-moon text-xs"></i>
                 </button>
@@ -267,7 +279,7 @@
                         Шутер, который <span class="text-cobalt dark:text-blue-400">попадает</span> в HIVE.
                     </h1>
 
-                    <p class="text-sm sm:text-base text-slateMuted dark:text-slate-300 leading-relaxed max-w-xl">
+                    <p data-i18n-html="heroText" class="text-sm sm:text-base text-slateMuted dark:text-slate-300 leading-relaxed max-w-xl">
                         Лаборатория команды <strong class="text-graphite dark:text-white">TenZai</strong> для настройки маховика и баллистики POLLEN. Здесь можно подобрать <code class="font-mono text-xs bg-stoneMuted dark:bg-charcoalMuted px-1.5 py-0.5 rounded">kS, kV, kP, kI, kD</code>, проверить выстрел на 3D-поле BIOBUZZ с настоящей физикой HIVE и забрать готовый Java-код для FTC SDK.
                     </p>
 
@@ -337,7 +349,7 @@
                             <span class="text-[11px] font-mono text-slateMuted dark:text-slate-400">01 / PIDF</span>
                         </div>
                         <h3 class="text-lg font-bold text-graphite dark:text-white">Регулятор скорости маховика</h3>
-                        <p class="mt-2 text-xs sm:text-sm text-slateMuted dark:text-slate-400 leading-relaxed">
+                        <p data-i18n-html="cardPsv" class="mt-2 text-xs sm:text-sm text-slateMuted dark:text-slate-400 leading-relaxed">
                             PSV-контроллер: P плюс feedforward <code class="font-mono text-xs">kS</code> и <code class="font-mono text-xs">kV</code> с компенсацией напряжения, код и графики.
                         </p>
                     </div>
@@ -356,7 +368,7 @@
                             <span class="text-[11px] font-mono text-slateMuted dark:text-slate-400">02 / ПРОТОКОЛ</span>
                         </div>
                         <h3 class="text-lg font-bold text-graphite dark:text-white">Настройка на роботе</h3>
-                        <p class="mt-2 text-xs sm:text-sm text-slateMuted dark:text-slate-400 leading-relaxed">
+                        <p data-i18n-html="cardTuning" class="mt-2 text-xs sm:text-sm text-slateMuted dark:text-slate-400 leading-relaxed">
                             Порядок <code class="font-mono text-xs">kS → kV → kP → kD</code> по графикам FTC Dashboard и проверка сериями выстрелов.
                         </p>
                     </div>
@@ -432,7 +444,7 @@
                             <span class="text-[11px] font-mono text-slateMuted dark:text-slate-400">06 / FTC SDK</span>
                         </div>
                         <h3 class="text-lg font-bold text-graphite dark:text-white">Java-код</h3>
-                        <p class="mt-2 text-xs sm:text-sm text-slateMuted dark:text-slate-400 leading-relaxed">
+                        <p data-i18n-html="cardJava" class="mt-2 text-xs sm:text-sm text-slateMuted dark:text-slate-400 leading-relaxed">
                             Готовые классы <code class="font-mono text-xs">ShooterSubsystem.java</code>, <code class="font-mono text-xs">ShooterPIDTuner.java</code> и <code class="font-mono text-xs">BallisticsLUT.java</code> с подстановкой всех коэффициентов.
                         </p>
                     </div>
@@ -790,7 +802,7 @@
                             <span class="text-xs font-semibold text-graphite dark:text-white">Свой робот из CAD</span>
                             <span id="cadBadge" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-stoneMuted dark:bg-charcoalMuted text-slateMuted dark:text-slate-400">коробка</span>
                         </div>
-                        <p class="text-[11px] leading-snug text-slateMuted dark:text-slate-400">STEP, IGES, FBX, OBJ, STL, GLB/glTF, 3MF или PLY (перед экспортом уберите из сборки платформу или подставку, на которой стоит робот, иначе она станет частью робота). Файл обрабатывается прямо в браузере и никуда не загружается. Большие сборки Fusion лучше экспортировать в FBX; текстуры, <code>.mtl</code> и <code>.bin</code> выбирайте вместе с моделью.</p>
+                        <p data-i18n-html="cadNote" class="text-[11px] leading-snug text-slateMuted dark:text-slate-400">STEP, IGES, FBX, OBJ, STL, GLB/glTF, 3MF или PLY (перед экспортом уберите из сборки платформу или подставку, на которой стоит робот, иначе она станет частью робота). Файл обрабатывается прямо в браузере и никуда не загружается. Большие сборки Fusion лучше экспортировать в FBX; текстуры, <code>.mtl</code> и <code>.bin</code> выбирайте вместе с моделью.</p>
                         <label id="cadPick" class="flex items-center justify-center gap-2 py-2 rounded-full bg-graphite dark:bg-ice text-white dark:text-charcoal text-xs font-semibold cursor-pointer hover:opacity-90 transition">
                             <i class="fa-solid fa-cube text-[11px]"></i><span id="cadPickLabel">Загрузить CAD робота</span>
                             <input id="cadInput" type="file" multiple class="hidden" onchange="onCadFiles(this.files)">
@@ -1049,7 +1061,7 @@
             <div>
                 <span class="text-[10px] font-mono uppercase tracking-widest text-cobalt dark:text-blue-400">FTC SDK // ANDROID STUDIO EXPORT</span>
                 <h2 class="text-2xl font-extrabold text-graphite dark:text-white mt-0.5">Готовые Java-классы для вашего шутера</h2>
-                <p class="text-xs sm:text-sm text-slateMuted dark:text-slate-400 mt-1">
+                <p data-i18n-html="codeIntro" class="text-xs sm:text-sm text-slateMuted dark:text-slate-400 mt-1">
                     Текущие <code class="font-mono">kV, kS, kP, kI, kD, TARGET_RPM, WHEEL_DIAMETER_MM, SLIP_EFFICIENCY, SPIN_MODE</code> автоматически подставлены из симулятора.
                 </p>
             </div>
@@ -1103,9 +1115,120 @@
         </div>
     </footer>
 
+    <!-- TRANSLATIONS: interface strings and the English / Kazakh docs -->
+    <script src="i18n/ui.js?v=2026-12-01"></script>
+    <script src="i18n/docs-en.js?v=2026-12-01"></script>
+    <script src="i18n/docs-kk.js?v=2026-12-01"></script>
+
     <!-- LOGIC SCRIPT -->
     <script>
         'use strict';
+
+        // ---------- languages: Russian is the source; i18n/ui.js and i18n/docs-*.js hold English and Kazakh ----------
+        const LANGS = ['ru', 'en', 'kk'];
+        let LANG = 'ru';
+
+        /** translate a Russian source string; {name} placeholders are filled from vars */
+        function t(ru, vars) {
+            let out = ru;
+            if (LANG !== 'ru') {
+                const entry = window.I18N && window.I18N[ru];
+                if (entry && entry[LANG] != null) out = entry[LANG];
+            }
+            if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
+            return out;
+        }
+
+        const I18N_SKIP = '#docArticleContent, #docRightToc, #docPrevNext, #javaCodeDisplay, pre, script, style, [data-i18n-html], [data-i18n-skip]';
+        let i18nNodes = null, i18nAttrs = null, i18nHtml = null;
+
+        /** remember every static text node, attribute and rich paragraph that has a translation */
+        function collectI18n() {
+            i18nNodes = []; i18nAttrs = []; i18nHtml = [];
+            const dict = window.I18N || {};
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+                acceptNode: n => (n.parentElement && n.parentElement.closest(I18N_SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+            });
+            for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+                const key = n.data.replace(/\s+/g, ' ').trim();
+                if (!key || !dict[key]) continue;
+                const lead = n.data.match(/^\s*/)[0], trail = n.data.match(/\s*$/)[0];
+                i18nNodes.push({ n, key, lead, trail });
+            }
+            document.querySelectorAll('[title], [alt], [placeholder]').forEach(el => {
+                for (const attr of ['title', 'alt', 'placeholder']) {
+                    const v = el.getAttribute(attr);
+                    if (v && dict[v]) i18nAttrs.push({ el, attr, key: v });
+                }
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => i18nHtml.push({ el, key: el.dataset.i18nHtml, ru: el.innerHTML }));
+        }
+
+        /** the key's text in any language: a node still showing one of them is ours to switch, anything else the page wrote */
+        function i18nVariants(key) {
+            const e = (window.I18N || {})[key] || {};
+            return [key, e.en, e.kk].filter(Boolean);
+        }
+
+        function applyI18nStatic() {
+            for (const r of i18nNodes) {
+                const now = r.n.data.replace(/\s+/g, ' ').trim();
+                if (!i18nVariants(r.key).includes(now)) continue;
+                r.n.data = r.lead + t(r.key) + r.trail;
+            }
+            for (const r of i18nAttrs) {
+                if (!i18nVariants(r.key).includes(r.el.getAttribute(r.attr))) continue;
+                r.el.setAttribute(r.attr, t(r.key));
+            }
+            for (const r of i18nHtml) {
+                const e = (window.I18N_HTML || {})[r.key];
+                r.el.innerHTML = LANG !== 'ru' && e && e[LANG] ? e[LANG] : r.ru;
+            }
+        }
+
+        function initialLang() {
+            try {
+                const saved = localStorage.getItem('tenzai-lang');
+                if (LANGS.includes(saved)) return saved;
+            } catch (_) {}
+            const nav = (navigator.language || '').toLowerCase();
+            if (nav.startsWith('kk')) return 'kk';
+            if (nav.startsWith('ru') || !nav) return 'ru';
+            return 'en';
+        }
+
+        function setLang(lang, quiet) {
+            LANG = LANGS.includes(lang) ? lang : 'ru';
+            try { localStorage.setItem('tenzai-lang', LANG); } catch (_) {}
+            document.documentElement.lang = LANG;
+            document.title = t('TenZai SharpShooting — шутер, PIDF и баллистика BIOBUZZ');
+            if (!i18nNodes) collectI18n();
+            applyI18nStatic();
+            document.querySelectorAll('#langSwitch [data-lang]').forEach(b => b.classList.toggle('is-on', b.dataset.lang === LANG));
+            if (quiet) return;
+            // everything the page writes itself
+            onLabInputsChanged();
+            updateShotStatsUI();
+            lab3dHudMs = 0;
+            if (!cadBusy) document.getElementById('cadPickLabel').textContent = t('Загрузить CAD робота');
+            if (cadStatusRender) cadStatusRender();
+            const badge = document.getElementById('cadBadge');
+            if (badge.textContent !== 'CAD') badge.textContent = t('коробка');
+            if (state.currentView === 'docs') renderDocChapter(state.currentDocId);
+            if (lab3dLastStatus) onLab3dStatus(lab3dLastStatus);
+        }
+
+        /** i-th code block of a Russian chapter: the translations reuse the long Java listings verbatim */
+        function docCode(id, i) {
+            const blocks = DOCS[id].html().match(/<pre class="doc-code">[\s\S]*?<\/pre>/g) || [];
+            return blocks[i] || '';
+        }
+
+        /** the chapter in the current language (falls back to Russian) */
+        function docFor(id) {
+            const set = LANG === 'en' ? window.DOCS_EN : LANG === 'kk' ? window.DOCS_KK : null;
+            return (set && set[id]) || DOCS[id];
+        }
 
         const PHYSICS = {
             G: 9.81,
@@ -1168,6 +1291,7 @@
             shotsScored: 0,
             shotsRimOut: 0,
             lastShotText: 'Готов к выстрелу',
+            lastShotVars: null,
             lastShotTone: 'neutral',
 
             oscBuffer: []
@@ -1227,14 +1351,15 @@
         };
 
         function sourcesBlock(keys) {
-            return `<h2 id="sources">Источники</h2><ul class="doc-sources">` +
-                keys.map(k => `<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a></li>`).join('') +
+            return `<h2 id="sources">${t('Источники')}</h2><ul class="doc-sources">` +
+                keys.map(k => `<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${t(SRC[k][0])}</a></li>`).join('') +
                 `</ul>`;
         }
 
         // chapters 04–09, 11 and 14 are adapted from the team guide by @Beka
         function psvCredit() {
-            return `<p class="text-xs font-mono uppercase tracking-wider">По руководству <b>@Beka</b> (TenZai) «Motor Control in FTC: PID, Feedforward &amp; the PSV Controller», 28.11.2026</p>`;
+            const by = { ru: 'По руководству', en: 'Adapted from the guide by', kk: 'Нұсқаулық авторы:' }[LANG];
+            return `<p class="text-xs font-mono uppercase tracking-wider">${by} <b>@Beka</b> (TenZai) «Motor Control in FTC: PID, Feedforward &amp; the PSV Controller», 28.11.2026</p>`;
         }
 
         function docFigure(file, caption) {
@@ -1242,7 +1367,7 @@
         }
 
         function chapterTag(n, label) {
-            return `<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cobaltSoft dark:bg-blue-950 text-cobalt dark:text-blue-300 text-[11px] font-mono uppercase">Глава ${n} · ${label}</div>`;
+            return `<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cobaltSoft dark:bg-blue-950 text-cobalt dark:text-blue-300 text-[11px] font-mono uppercase">${t('Глава')} ${n} · ${label}</div>`;
         }
 
         const DOCS = {
@@ -2224,7 +2349,7 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
         });
 
         function renderDocChapter(docId) {
-            const doc = DOCS[docId] || DOCS['intro-kinematics'];
+            const doc = docFor(DOCS[docId] ? docId : 'intro-kinematics');
             document.getElementById('docBreadcrumb').textContent = doc.title;
             document.getElementById('docArticleContent').innerHTML = typeof doc.html === 'function' ? doc.html() : doc.html;
 
@@ -2246,21 +2371,21 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
                 <div>
                     ${prevId ? `
                         <button onclick="navigateTo('docs', '${prevId}')" class="w-full text-left p-4 rounded-2xl bg-white dark:bg-charcoalCard border border-stoneBorder dark:border-charcoalBorder hover:border-graphite dark:hover:border-ice transition shadow-lab">
-                            <div class="text-[10px] font-mono uppercase text-slateMuted dark:text-slate-400 mb-1">← ПРЕДЫДУЩАЯ ГЛАВА</div>
-                            <div class="text-sm font-bold text-graphite dark:text-white">${DOCS[prevId].title}</div>
+                            <div class="text-[10px] font-mono uppercase text-slateMuted dark:text-slate-400 mb-1">${t('← ПРЕДЫДУЩАЯ ГЛАВА')}</div>
+                            <div class="text-sm font-bold text-graphite dark:text-white">${docFor(prevId).title}</div>
                         </button>
                     ` : ''}
                 </div>
                 <div>
                     ${nextId ? `
                         <button onclick="navigateTo('docs', '${nextId}')" class="w-full text-right p-4 rounded-2xl bg-white dark:bg-charcoalCard border border-stoneBorder dark:border-charcoalBorder hover:border-graphite dark:hover:border-ice transition shadow-lab">
-                            <div class="text-[10px] font-mono uppercase text-slateMuted dark:text-slate-400 mb-1">СЛЕДУЮЩАЯ ГЛАВА →</div>
-                            <div class="text-sm font-bold text-graphite dark:text-white">${DOCS[nextId].title}</div>
+                            <div class="text-[10px] font-mono uppercase text-slateMuted dark:text-slate-400 mb-1">${t('СЛЕДУЮЩАЯ ГЛАВА →')}</div>
+                            <div class="text-sm font-bold text-graphite dark:text-white">${docFor(nextId).title}</div>
                         </button>
                     ` : `
                         <button onclick="navigateTo('lab')" class="w-full text-right p-4 rounded-2xl bg-graphite dark:bg-ice text-white dark:text-charcoal hover:opacity-90 transition shadow-lab">
-                            <div class="text-[10px] font-mono uppercase opacity-75 mb-1">ПРАКТИКА →</div>
-                            <div class="text-sm font-bold">Перейти в Симулятор PID</div>
+                            <div class="text-[10px] font-mono uppercase opacity-75 mb-1">${t('ПРАКТИКА →')}</div>
+                            <div class="text-sm font-bold">${t('Перейти в Симулятор PID')}</div>
                         </button>
                     `}
                 </div>
@@ -2449,16 +2574,16 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
             state.robotHeightMm = parseFloat(document.getElementById('sl-robotHeightMm').value);
             state.robotLengthMm = parseFloat(document.getElementById('sl-robotLengthMm').value);
             state.robotWidthMm = parseFloat(document.getElementById('sl-robotWidthMm').value);
-            document.getElementById('lbl-robotHeightMm').textContent = `${Math.round(state.robotHeightMm)} мм`;
-            document.getElementById('lbl-robotLengthMm').textContent = `${Math.round(state.robotLengthMm)} мм`;
-            document.getElementById('lbl-robotWidthMm').textContent = `${Math.round(state.robotWidthMm)} мм`;
+            document.getElementById('lbl-robotHeightMm').textContent = `${Math.round(state.robotHeightMm)} ${t('мм')}`;
+            document.getElementById('lbl-robotLengthMm').textContent = `${Math.round(state.robotLengthMm)} ${t('мм')}`;
+            document.getElementById('lbl-robotWidthMm').textContent = `${Math.round(state.robotWidthMm)} ${t('мм')}`;
 
             document.getElementById('lbl-targetRpm').textContent = `${Math.round(state.targetRpm)} RPM`;
             document.getElementById('lbl-hoodAngle').textContent = `${Math.round(state.hoodAngle)}°`;
-            document.getElementById('lbl-targetDist').textContent = `${state.targetDist.toFixed(2)} м`;
-            document.getElementById('lbl-wheelDiamMm').textContent = `${Math.round(state.wheelDiamMm)} мм`;
+            document.getElementById('lbl-targetDist').textContent = `${state.targetDist.toFixed(2)} ${t('м')}`;
+            document.getElementById('lbl-wheelDiamMm').textContent = `${Math.round(state.wheelDiamMm)} ${t('мм')}`;
             document.getElementById('lbl-slipEff').textContent = state.slipEff.toFixed(2);
-            document.getElementById('lbl-fwMassG').textContent = `${Math.round(state.fwMassG)} г`;
+            document.getElementById('lbl-fwMassG').textContent = `${Math.round(state.fwMassG)} ${t('г')}`;
             document.getElementById('lbl-kV').textContent = state.kV.toFixed(6);
             document.getElementById('lbl-kS').textContent = state.kS.toFixed(3);
             document.getElementById('lbl-kP').textContent = state.kP.toFixed(5);
@@ -2552,15 +2677,16 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
 
         function updateShotStatsUI() {
             const pct = state.shotsTotal > 0 ? Math.round((state.shotsScored / state.shotsTotal) * 100) : 0;
-            document.getElementById('shotAccuracyBadge').textContent = `Точность: ${pct}% (${state.shotsScored}/${state.shotsTotal})`;
+            document.getElementById('shotAccuracyBadge').textContent = t('Точность: {pct}% ({a}/{b})', { pct, a: state.shotsScored, b: state.shotsTotal });
             document.getElementById('hudGoalsRimout').textContent = `${state.shotsScored} / ${state.shotsRimOut}`;
-            document.getElementById('hudShotsTotal').textContent = `Выстрелов: ${state.shotsTotal}`;
+            document.getElementById('hudShotsTotal').textContent = t('Выстрелов: {n}', { n: state.shotsTotal });
 
             const banner = document.getElementById('lastShotBanner');
-            banner.textContent = state.lastShotText;
+            const shotText = t(state.lastShotText, state.lastShotVars);
+            banner.textContent = shotText;
             const b3 = document.getElementById('l3Banner');
             if (b3) {
-                b3.textContent = state.lastShotText;
+                b3.textContent = shotText;
                 b3.className = 'px-2.5 py-1 rounded-lg font-semibold ' + (state.lastShotTone === 'good' ? 'bg-emerald-600/85' : state.lastShotTone === 'bad' ? 'bg-red-600/85' : 'bg-black/60');
             }
             if (state.lastShotTone === 'good') {
@@ -2578,6 +2704,7 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
             state.shotsScored = 0;
             state.shotsRimOut = 0;
             state.lastShotText = 'Счёт сброшен';
+            state.lastShotVars = null;
             state.lastShotTone = 'neutral';
             updateShotStatsUI();
         }
@@ -2585,6 +2712,7 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
         function fireSinglePollen() {
             if (!lab3d || !lab3dReady) {
                 state.lastShotText = '3D поле ещё загружается…';
+                state.lastShotVars = null;
                 state.lastShotTone = 'neutral';
                 updateShotStatsUI();
                 return;
@@ -2601,7 +2729,8 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
             if (!fired) return;
             state.actualRpm = Math.max(200, state.actualRpm - computeEnergyDropRpm(launchRpm));
             state.shotsTotal++;
-            state.lastShotText = `Выстрел: ${Math.round(launchRpm)} RPM, v₀ ${v0.toFixed(2)} м/с`;
+            state.lastShotText = 'Выстрел: {rpm} RPM, v₀ {v0} м/с';
+            state.lastShotVars = { rpm: Math.round(launchRpm), v0: v0.toFixed(2) };
             state.lastShotTone = 'neutral';
             updateShotStatsUI();
         }
@@ -2698,19 +2827,19 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
                 state.calmStatusKey = key;
 
                 if (key === 'ready') {
-                    badge.textContent = 'НА ЦЕЛИ';
+                    badge.textContent = t('НА ЦЕЛИ');
                     badge.className = 'text-xs font-mono font-bold mt-0.5 text-emeraldLab dark:text-emerald-400 whitespace-nowrap';
                     dot.className = 'w-2.5 h-2.5 rounded-full bg-emeraldLab shrink-0';
                 } else if (key === 'spinning') {
-                    badge.textContent = 'РАЗГОН';
+                    badge.textContent = t('РАЗГОН');
                     badge.className = 'text-xs font-mono font-bold mt-0.5 text-cobalt dark:text-blue-400 whitespace-nowrap';
                     dot.className = 'w-2.5 h-2.5 rounded-full bg-cobalt shrink-0';
                 } else if (key === 'under') {
-                    badge.textContent = 'НЕДОБОР';
+                    badge.textContent = t('НЕДОБОР');
                     badge.className = 'text-xs font-mono font-bold mt-0.5 text-pollen dark:text-amber-400 whitespace-nowrap';
                     dot.className = 'w-2.5 h-2.5 rounded-full bg-pollen shrink-0';
                 } else {
-                    badge.textContent = 'ПЕРЕБОР';
+                    badge.textContent = t('ПЕРЕБОР');
                     badge.className = 'text-xs font-mono font-bold mt-0.5 text-crimsonLab dark:text-red-400 whitespace-nowrap';
                     dot.className = 'w-2.5 h-2.5 rounded-full bg-crimsonLab shrink-0';
                 }
@@ -2728,7 +2857,7 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
         let lab3dHudMs = 0;
         let lab3dCam = 'shooter';
         // bump the version whenever lab3d/sharpshooting-3d.js is rebuilt, so browsers drop their cached copy
-        const LAB3D_VERSION = '2026-11-28-cad4';
+        const LAB3D_VERSION = '2026-12-01-i18n';
         const LAB3D_SCRIPT = './lab3d/sharpshooting-3d.js?v=' + LAB3D_VERSION;
         const LAB3D_CAMS = ['shooter', 'side', 'driver', 'free'];
         const LAB3D_CAM_LABELS = { shooter: 'за роботом', side: 'сбоку', driver: 'с трибуны', free: 'свободная' };
@@ -2736,8 +2865,11 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
         // ---------- team robot from CAD (match-sim importer inside the 3D module) ----------
         let cadYaw = 0;
         let cadBusy = false;
+        /** re-renders the last CAD message in the current language */
+        let cadStatusRender = null;
 
-        function cadStatus(text, tone) {
+        function cadStatus(text, tone, render) {
+            cadStatusRender = render || null;
             const el = document.getElementById('cadStatus');
             el.textContent = text || '';
             el.className = 'text-[11px] font-mono leading-snug break-words ' + (tone === 'bad' ? 'text-crimsonLab dark:text-red-400' : tone === 'good' ? 'text-emeraldLab dark:text-emerald-400' : 'text-slateMuted dark:text-slate-400');
@@ -2747,7 +2879,7 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
             cadBusy = busy;
             document.getElementById('cadInput').disabled = busy;
             document.getElementById('cadPick').classList.toggle('opacity-50', busy);
-            document.getElementById('cadPickLabel').textContent = busy ? 'Загружаю…' : 'Загрузить CAD робота';
+            document.getElementById('cadPickLabel').textContent = busy ? t('Загружаю…') : t('Загрузить CAD робота');
         }
 
         async function onCadFiles(fileList) {
@@ -2755,17 +2887,19 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
             const files = [...(fileList || [])];
             if (!files.length || cadBusy) return;
             if (!lab3d || !lab3dReady || typeof lab3d.importRobot !== 'function') {
-                cadStatus('Подождите, пока загрузится 3D-поле, и выберите файл ещё раз.', 'bad');
+                cadStatus(t('Подождите, пока загрузится 3D-поле, и выберите файл ещё раз.'), 'bad', () => cadStatus(t('Подождите, пока загрузится 3D-поле, и выберите файл ещё раз.'), 'bad'));
                 input.value = '';
                 return;
             }
             setCadBusy(true);
-            cadStatus('Читаю ' + files.map(f => f.name).join(', '));
+            cadStatus(t('Читаю {files}', { files: files.map(f => f.name).join(', ') }));
             try {
                 const info = await lab3d.importRobot(files, stage => cadStatus(stage));
                 applyCadInfo(info, true);
             } catch (err) {
-                cadStatus('Не удалось загрузить: ' + (err && err.message ? err.message : err), 'bad');
+                const msg = err && err.message ? err.message : String(err);
+                const show = () => cadStatus(t('Не удалось загрузить: {err}', { err: msg }), 'bad', show);
+                show();
             } finally {
                 input.value = '';
                 setCadBusy(false);
@@ -2785,9 +2919,13 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
             const oversize = Math.max(info.length, info.width, info.height) * 1000 > 460;
             const massEl = document.getElementById('cadMass');
             if (!info.massSet) { massEl.value = ''; massEl.placeholder = '≈' + info.massKg.toFixed(1); }
-            cadStatus(`${info.name}: ${mm(info.length)} × ${mm(info.width)} × ${mm(info.height)} мм · ${info.massSet ? '' : '≈'}${info.massKg.toFixed(1)} кг${info.massSet ? ' (задано)' : ' (оценка по CAD)'} · привод ${info.drive} · ${info.parts} деталей` +
-                (oversize ? ' · больше стартового куба 18″ — проверьте единицы' : '') +
-                (info.warnings && info.warnings.length ? ' · ' + info.warnings[0] : ''), oversize ? 'bad' : 'good');
+            const showInfo = () => cadStatus(t('{name}: {l} × {w} × {h} мм · {mass} кг ({how}) · привод {drive} · {parts} деталей', {
+                    name: info.name, l: mm(info.length), w: mm(info.width), h: mm(info.height),
+                    mass: (info.massSet ? '' : '≈') + info.massKg.toFixed(1), how: t(info.massSet ? 'задано' : 'оценка по CAD'),
+                    drive: info.drive, parts: info.parts
+                }) + (oversize ? t(' · больше стартового куба 18″ — проверьте единицы') : '') +
+                (info.warnings && info.warnings.length ? ' · ' + info.warnings[0] : ''), oversize ? 'bad' : 'good', showInfo);
+            showInfo();
             // the footprint now comes from the CAD; length and width sliders follow it
             for (const [id, v] of [['sl-robotLengthMm', info.length], ['sl-robotWidthMm', info.width]]) {
                 const el = document.getElementById(id);
@@ -2798,8 +2936,8 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
             // a fresh robot: start with the ball leaving from its top, the team adjusts to the real exit point
             if (fresh) document.getElementById('sl-robotHeightMm').value = Math.max(250, Math.min(737, mm(info.height)));
             onLabInputsChanged();
-            document.getElementById('lbl-robotLengthMm').textContent = `${mm(info.length)} мм`;
-            document.getElementById('lbl-robotWidthMm').textContent = `${mm(info.width)} мм`;
+            document.getElementById('lbl-robotLengthMm').textContent = `${mm(info.length)} ${t('мм')}`;
+            document.getElementById('lbl-robotWidthMm').textContent = `${mm(info.width)} ${t('мм')}`;
         }
 
         function cadOrient(patch) {
@@ -2812,7 +2950,7 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
             lab3d.clearRobot();
             document.getElementById('cadControls').classList.add('hidden');
             const badge = document.getElementById('cadBadge');
-            badge.textContent = 'коробка';
+            badge.textContent = t('коробка');
             badge.className = 'text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-stoneMuted dark:bg-charcoalMuted text-slateMuted dark:text-slate-400';
             for (const id of ['sl-robotLengthMm', 'sl-robotWidthMm']) {
                 const el = document.getElementById(id);
@@ -2855,30 +2993,32 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
                     }
                     if (typeof lab3d.setRobotSize === 'function') lab3d.setRobotSize(robotSizeM());
                 } catch (err) {
-                    lab3dSetLoading('3D не запустился: ' + (err && err.message ? err.message : err) + '. Нужен браузер с WebGL 2.');
+                    lab3dSetLoading(t('3D не запустился: {err}. Нужен браузер с WebGL 2.', { err: err && err.message ? err.message : err }));
                 }
             };
             if (window.SharpShooting3D) return start();
             // an ES module: CAD import pulls its converter workers from lab3d/assets/ on demand
             import(LAB3D_SCRIPT)
                 .then(mod => { window.SharpShooting3D = mod; start(); })
-                .catch(() => lab3dSetLoading('Не удалось загрузить 3D-модуль (' + LAB3D_SCRIPT + '). Запустите сайт командой «python serve.py» из папки сайта и откройте http://localhost:8800/. Обычный python -m http.server на Windows отдаёт .js с неверным типом, и браузер его не запускает.'));
+                .catch(() => lab3dSetLoading(t('Не удалось загрузить 3D-модуль ({file}). Запустите сайт командой «python serve.py» из папки сайта и откройте http://localhost:8800/. Обычный python -m http.server на Windows отдаёт .js с неверным типом, и браузер его не запускает.', { file: LAB3D_SCRIPT })));
         }
 
+        let lab3dLastStatus = null;
         function onLab3dStatus(st) {
-            if (st.error) { lab3dReady = false; lab3dSetLoading('Ошибка 3D поля: ' + st.error); return; }
+            lab3dLastStatus = st;
+            if (st.error) { lab3dReady = false; lab3dSetLoading(t('Ошибка 3D поля: {err}', { err: st.error })); return; }
             if (st.ready && !lab3dReady) { lab3dReady = true; lab3dSetLoading(''); }
             lab3dCam = st.cam;
             document.getElementById('l3Cell').textContent = st.cell;
             document.getElementById('l3Tips').textContent = st.tips;
             document.getElementById('l3Score').textContent = st.score;
-            document.getElementById('l3Cam').textContent = (st.paused ? 'пауза · ' : '') + (LAB3D_CAM_LABELS[st.cam] || st.cam);
+            document.getElementById('l3Cam').textContent = (st.paused ? t('пауза · ') : '') + t(LAB3D_CAM_LABELS[st.cam] || st.cam);
             document.getElementById('l3Hint').classList.toggle('hidden', st.controlled);
             // the robot was driven (or the field is too small for the requested distance): follow it with the slider
             if (st.ready && Math.abs(st.distance - state.targetDist) > 0.01) {
                 state.targetDist = Math.round(st.distance * 100) / 100;
                 document.getElementById('sl-targetDist').value = state.targetDist;
-                document.getElementById('lbl-targetDist').textContent = `${state.targetDist.toFixed(2)} м`;
+                document.getElementById('lbl-targetDist').textContent = `${state.targetDist.toFixed(2)} ${t('м')}`;
                 syncLab3dFsControls();
             }
         }
@@ -2892,7 +3032,13 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
                 if (r.status === 'rimout') state.shotsRimOut++;
                 state.lastShotTone = 'bad';
             }
-            state.lastShotText = r.text;
+            state.lastShotText = {
+                scored: 'ГОЛ В HIVE! ({rpm} RPM)',
+                rimout: 'RIM-OUT! ВЫЛЕТ ИЗ CELL ({rpm} RPM)',
+                short: 'НЕДОЛЁТ ({d} м) • {rpm} RPM',
+                long: 'ПЕРЕЛЁТ ({d} м) • {rpm} RPM'
+            }[r.status] || r.text;
+            state.lastShotVars = { rpm: r.launchRpm, d: (r.landed || 0).toFixed(2) };
             updateShotStatsUI();
         }
 
@@ -2953,7 +3099,7 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
             const lbl = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
             lbl('l3fsRpmLbl', Math.round(state.targetRpm));
             lbl('l3fsHoodLbl', `${Math.round(state.hoodAngle)}°`);
-            lbl('l3fsDistLbl', `${state.targetDist.toFixed(2)} м`);
+            lbl('l3fsDistLbl', `${state.targetDist.toFixed(2)} ${t('м')}`);
         }
 
         function stepBallisticsLab() {
@@ -2975,18 +3121,18 @@ lift.setPower(Math.max(-1.0, Math.min(1.0, power)));</pre>
             document.getElementById('l3Tgt').textContent = Math.round(state.targetRpm);
             document.getElementById('l3Hood').textContent = `${Math.round(state.hoodAngle)}°`;
             document.getElementById('l3V0').textContent = actualArc.v0.toFixed(2);
-            document.getElementById('l3Dist').textContent = `${state.targetDist.toFixed(2)} м`;
+            document.getElementById('l3Dist').textContent = `${state.targetDist.toFixed(2)} ${t('м')}`;
 
-            document.getElementById('hudExitVel').textContent = `${actualArc.v0.toFixed(2)} м/с`;
+            document.getElementById('hudExitVel').textContent = `${actualArc.v0.toFixed(2)} ${t('м/с')}`;
             document.getElementById('hudDropRpm').textContent = `ΔRPM: -${computeEnergyDropRpm(state.targetRpm)}`;
-            document.getElementById('hudApex').textContent = `${actualArc.apexY.toFixed(2)} м`;
+            document.getElementById('hudApex').textContent = `${actualArc.apexY.toFixed(2)} ${t('м')}`;
             document.getElementById('hudHeightAtGoal').textContent = actualArc.heightAtGoal !== null
-                ? `Y(${state.targetDist.toFixed(1)}м): ${actualArc.heightAtGoal.toFixed(2)} м`
-                : `Недолёт (${actualArc.landingX.toFixed(2)} м)`;
+                ? `Y(${state.targetDist.toFixed(1)} ${t('м')}): ${actualArc.heightAtGoal.toFixed(2)} ${t('м')}`
+                : t('Недолёт ({d} м)', { d: actualArc.landingX.toFixed(2) });
             document.getElementById('hudEntryAngle').textContent = actualArc.entryAngleAtGoal !== null
                 ? `${actualArc.entryAngleAtGoal.toFixed(1)}°`
                 : '—';
-            document.getElementById('hudRange').textContent = `Дальн.: ${actualArc.landingX.toFixed(2)} м`;
+            document.getElementById('hudRange').textContent = t('Дальн.: {d} м', { d: actualArc.landingX.toFixed(2) });
 
             const spinRpmSigned = Math.round(((actualArc.omega0 * 60.0) / (2.0 * Math.PI)) * (state.spinMode === 'frontspin' ? -1 : 1));
             document.getElementById('hudBallSpin').textContent = state.spinMode === 'nospin'
@@ -3320,8 +3466,8 @@ public class BallisticsLUT {
             try {
                 document.execCommand('copy');
                 const lbl = document.getElementById('copyBtnLabel');
-                lbl.textContent = 'Скопировано!';
-                setTimeout(() => { lbl.textContent = 'Скопировать код'; }, 1600);
+                lbl.textContent = t('Скопировано!');
+                setTimeout(() => { lbl.textContent = t('Скопировать код'); }, 1600);
             } catch (_) {}
             document.body.removeChild(ta);
         }
@@ -3352,6 +3498,7 @@ public class BallisticsLUT {
         });
 
         window.onload = function () {
+            setLang(initialLang(), true);
             onLabInputsChanged();
             setSpinMode('frontspin');
             setAlliance('red');

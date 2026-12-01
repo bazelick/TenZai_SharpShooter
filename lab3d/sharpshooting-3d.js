@@ -19511,7 +19511,7 @@ async function Lm(e, t) {
 	} catch (e) {
 		n = e;
 	}
-	throw n instanceof Error ? n : /* @__PURE__ */ Error(`Не удалось загрузить ${t}`);
+	throw n instanceof Error ? n : /* @__PURE__ */ Error(`Could not load ${t}`);
 }
 async function Rm() {
 	let e = [Fm + "field/", Im], { response: t, base: n } = await Lm(e, "field.json"), r = await t.json();
@@ -19823,7 +19823,7 @@ var Hm = class {
 			files: e,
 			onProgress: (e) => t?.(e.total ? `${e.stage} (${e.completed ?? 0}/${e.total})` : e.stage)
 		});
-		t?.("Ищу колёса и ориентирую робота");
+		t?.("Finding the wheels and orienting the robot");
 		let r = Lp(n);
 		return this.useCad(r), this.cadInfo();
 	}
@@ -20004,6 +20004,7 @@ var Hm = class {
 			status: t,
 			launchRpm: r,
 			distance: e.aimDist / Om,
+			landed: n,
 			text: i
 		});
 		let a = this.shots.filter((e) => e.status !== "flying" && e.line.parent);
